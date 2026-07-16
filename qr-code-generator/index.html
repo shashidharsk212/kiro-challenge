@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>QR Code Generator</h1>
+
+    <form id="qr-form" novalidate>
+      <div class="form-group">
+        <label for="qr-input">Text or URL</label>
+        <textarea
+          id="qr-input"
+          name="text"
+          rows="4"
+          placeholder="Enter text or URL to encode"
+          aria-describedby="input-help"
+          required
+        ></textarea>
+        <small id="input-help">Maximum 2953 bytes (UTF-8 encoded)</small>
+      </div>
+
+      <fieldset>
+        <legend>Error Correction Level</legend>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="ec-level" value="L">
+            L (7% recovery)
+          </label>
+          <label>
+            <input type="radio" name="ec-level" value="M" checked>
+            M (15% recovery)
+          </label>
+          <label>
+            <input type="radio" name="ec-level" value="Q">
+            Q (25% recovery)
+          </label>
+          <label>
+            <input type="radio" name="ec-level" value="H">
+            H (30% recovery)
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="module-size">Module Pixel Size</label>
+        <input
+          type="number"
+          id="module-size"
+          name="moduleSize"
+          value="10"
+          min="1"
+          max="100"
+          step="1"
+          aria-describedby="size-help"
+        >
+        <small id="size-help">Pixels per module (1–100)</small>
+      </div>
+
+      <button type="submit" id="generate-btn">Generate QR Code</button>
+    </form>
+
+    <div id="error-container" role="alert" aria-live="assertive" aria-atomic="true" tabindex="-1"></div>
+
+    <section id="qr-output" aria-label="QR Code Output">
+      <div id="qr-display" tabindex="-1"></div>
+
+      <button type="button" id="download-btn" hidden>Download PNG</button>
+
+      <div id="qr-metadata" aria-label="QR Code Metadata"></div>
+    </section>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"
+    onerror="document.getElementById('error-container').textContent='QR code library failed to load. Check your internet connection.';document.getElementById('generate-btn').disabled=true;document.getElementById('generate-btn').setAttribute('aria-disabled','true');"
+  ></script>
+  <script src="js/validator.js"></script>
+  <script src="js/qr-encoder.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
